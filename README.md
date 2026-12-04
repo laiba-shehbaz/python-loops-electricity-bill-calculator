@@ -1,202 +1,233 @@
+<p align="center"><img src="assets/banner.png" alt="Smart Electricity Bill Calculator banner" width="100%"></p>
+
+<p align="center">
+  <img alt="Python" src="https://img.shields.io/badge/python-3.10%2B-2563EB">
+  <img alt="Tests" src="https://img.shields.io/badge/pytest-59%20passed-16A34A">
+  <img alt="Coverage" src="https://img.shields.io/badge/coverage-99%25-16A34A">
+  <img alt="License" src="https://img.shields.io/badge/license-MIT-F59E0B">
+</p>
+
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Program%20Run%20Preview-2563eb?style=for-the-badge&logo=githubpages&logoColor=white)](https://laiba-shehbaz.github.io/python-loops-electricity-bill-calculator/preview.html)
+
 # Python Loops — Smart Electricity Bill Calculator
 
-A beginner-friendly Python program demonstrating `for` loops, `range()`, accumulators, and conditional statements through a real-world electricity billing scenario.
+A console program that uses a `for` loop, `range()`, an accumulator and conditional statements to compute tiered electricity bills for many households. This version is **refactored into functions** and is covered by an automated **pytest** suite (normal, boundary and invalid cases).
 
-## Repository Information
+> **Note:** All rates are fictional and for programming practice only.
 
-**Repository Name:** `python-loops-electricity-bill-calculator`
+## Table of contents
+1. [Lab checklist status](#1-lab-checklist-status)
+2. [Scenario and billing rules](#2-scenario-and-billing-rules)
+3. [Project structure](#3-project-structure)
+4. [Methodology](#4-methodology)
+5. [Program flowchart](#5-program-flowchart)
+6. [Function reference](#6-function-reference)
+7. [Test strategy](#7-test-strategy)
+8. [Results](#8-results)
+9. [Sample runs](#9-sample-runs)
+10. [How to run](#10-how-to-run)
+11. [Improvements over the original](#11-improvements-over-the-original)
+12. [Student practice challenges: answers](#12-student-practice-challenges-answers)
+13. [Learning outcomes](#13-learning-outcomes)
+14. [References](#14-references)
 
-**Description:** Beginner-friendly Python program demonstrating for loops, range(), accumulators, conditional statements, and tiered electricity bill calculations for multiple households.
+## 1. Lab checklist status
 
-## 1. Real-World Scenario
+| # | Requirement | Status | Evidence |
+|---|---|:---:|---|
+| 1 | Move logic into functions | ✅ | `calculate_bill`, `parse_units`, `parse_household_count`, `summarize`, `process_households`, `print_report`, `main` in [`smart_electricity_bill.py`](smart_electricity_bill.py) |
+| 2 | Create `test_*.py` | ✅ | [`test_smart_electricity_bill.py`](test_smart_electricity_bill.py) |
+| 3 | Normal + boundary + invalid tests | ✅ | 18 normal, 16 boundary, 25 invalid cases ([section 7](#7-test-strategy)) |
+| 4 | `pytest -v` all green | ✅ | 59 passed, 0 failed ([`docs/pytest_output.txt`](docs/pytest_output.txt)) |
+| 4 | Push to GitHub | ⏳ | Repository is committed locally and ready; run the push commands in [section 10](#push-to-github) with your own account |
 
-An electricity company needs to calculate monthly electricity bills for multiple households.
+## 2. Scenario and billing rules
 
-Instead of writing separate code for every household, the program uses a `for` loop to process each household, calculate its electricity bill, and maintain a running total of the revenue collected.
+An electricity company must bill many households. Instead of repeating code per household, a `for` loop processes each one and an accumulator tracks total revenue.
 
-**Important:** The electricity rates used in this program are fictional and intended for programming practice only. They do not represent actual electricity tariffs.
-
-## 2. Electricity Billing Rules
-
-The program calculates electricity bills using the following rates:
-
-| Electricity Consumption | Rate |
+| Consumption | Rate |
 |---|---:|
-| First 100 units | Rs. 10 per unit |
-| Units 101–200 | Rs. 15 per unit |
-| Units above 200 | Rs. 20 per unit |
+| First 100 units | Rs. 10 / unit |
+| Units 101–200 | Rs. 15 / unit |
+| Units above 200 | Rs. 20 / unit |
 
-The rates are applied progressively. Each rate applies only to the units within its corresponding tier.
+Rates are **progressive**: each rate applies only to the units inside its tier.
 
-### Example Calculations
+![Bill curve](assets/bill_curve.png)
 
-**Example 1: 80 Units**
+| Units | Calculation | Bill |
+|---:|---|---:|
+| 80 | 80 × 10 | Rs. 800 |
+| 150 | 100 × 10 + 50 × 15 | Rs. 1,750 |
+| 250 | 100 × 10 + 100 × 15 + 50 × 20 | Rs. 3,500 |
 
-- Electricity consumption: 80 units
-- Calculation: 80 × 10
-- Total bill: Rs. 800
+![Tier breakdown](assets/tier_breakdown.png)
 
-**Example 2: 150 Units**
+![Marginal rate](assets/marginal_rate.png)
 
-- First 100 units: 100 × 10 = Rs. 1,000
-- Remaining 50 units: 50 × 15 = Rs. 750
-- Total bill: Rs. 1,750
+## 3. Project structure
 
-**Example 3: 250 Units**
-
-- First 100 units: 100 × 10 = Rs. 1,000
-- Next 100 units: 100 × 15 = Rs. 1,500
-- Remaining 50 units: 50 × 20 = Rs. 1,000
-- Total bill: Rs. 3,500
-
-## 3. What We Covered in Class
-
-### A. For Loop
-
-The `for` loop repeats the billing process for each household.
-
-```python
-for household in range(1, households + 1):
-    print(f"Household {household}")
+```text
+python-loops-electricity-bill-calculator/
+├── smart_electricity_bill.py        # program (logic in functions)
+├── test_smart_electricity_bill.py   # pytest suite (59 test cases)
+├── README.md
+├── requirements.txt
+├── pytest.ini
+├── LICENSE
+├── .gitignore
+├── .github/workflows/tests.yml      # CI: runs pytest on push
+├── scripts/generate_assets.py       # rebuilds every figure from real code and test results
+├── assets/                          # banner, charts, flowchart, terminal captures
+└── docs/                            # raw pytest output, coverage, real program runs, junit.xml
 ```
 
-This avoids repeating the same code manually for every household.
+![Architecture](assets/architecture.png)
 
-### B. Range Function
+## 4. Methodology
 
-The expression `range(1, households + 1)` generates household numbers starting from 1 and ending at the number entered by the user.
+1. **Analyse the original script.** All logic (input, validation, billing, report) ran at module level, so it could not be imported or tested without typing at the keyboard.
+2. **Separate concerns.**
+   - *Pure logic* (no `input()` / `print()`): `calculate_bill`, `parse_units`, `parse_household_count`, `summarize`.
+   - *Interactive layer*: `process_households`, `print_report`, `main`. These accept `input_func` and `output_func` arguments, so tests can feed answers and capture output (dependency injection, no mocking library needed).
+3. **Keep the loop concepts.** The `for ... in range(1, n + 1)` loop, the `total_revenue` accumulator and the `continue` on invalid input are all still present in `process_households`.
+4. **Design tests first by category.** Each function gets normal, boundary and invalid cases (section 7).
+5. **Verify.** Run `pytest -v` and `pytest --cov`; visuals in this README are generated from the real function and the real `junit.xml`, not hand-typed.
 
-For example, if the user enters `3`, the loop processes households 1, 2, and 3.
+## 5. Program flowchart
 
-### C. Conditional Statements
+![Flowchart](assets/flowchart.png)
 
-The program uses `if`, `elif`, and `else` to determine which billing formula should be applied.
+## 6. Function reference
 
-- `if`: Checks whether consumption is 100 units or less.
-- `elif`: Checks whether consumption is 200 units or less when the first condition is false.
-- `else`: Calculates the bill for consumption above 200 units.
+| Function | Purpose | Raises |
+|---|---|---|
+| `calculate_bill(units)` | Progressive bill for an `int` number of units | `TypeError` (non-int, bool), `ValueError` (negative) |
+| `parse_units(text)` | Text → non-negative `int` | `ValueError` |
+| `parse_household_count(text)` | Text → `int >= 1` | `ValueError` |
+| `summarize(bills)` | `count`, `total`, `average`, `highest`, `highest_household`; safe for an empty list | — |
+| `process_households(n, input_func, output_func)` | The `for` loop, accumulator and `continue` | — |
+| `print_report(results, output_func)` | Prints the revenue report | — |
+| `main(input_func, output_func)` | Entry point; re-prompts until the household count is valid | — |
 
-### D. Accumulator
+## 7. Test strategy
 
-The accumulator keeps track of the combined revenue collected from all valid household bills.
+| Category | Meaning | Examples |
+|---|---|---|
+| **Normal** | Typical valid input | 80, 150, 250 units → 800 / 1750 / 3500; full run of 3 households |
+| **Boundary** | Tier edges and extremes | 0, 1, 99, **100**, **101**, 199, **200**, **201**, 10 000 units; single household; empty bill list; tie for highest |
+| **Invalid** | Bad input must be rejected safely | −1, −100; `"abc"`, `""`, `"12.5"`, `"1e3"`; `None`, `True`, `12.5`; household count `0`, `-2`, `"two"` |
 
-```python
-total_revenue = 0
-total_revenue += bill
+Extra property tests: the bill never decreases as units rise, and the marginal cost across each tier edge is exactly Rs. 10 → 15 → 20.
+
+![Test results](assets/test_results.png)
+
+## 8. Results
+
+Command: `pytest -v --cov=smart_electricity_bill --cov-report=term-missing` (Python 3.12.3, pytest 9.2.0). Full log: [`docs/pytest_output.txt`](docs/pytest_output.txt).
+
+```text
+_______________ coverage: platform linux, python 3.12.3-final-0 ________________
+
+Name                        Stmts   Miss  Cover   Missing
+---------------------------------------------------------
+smart_electricity_bill.py      80      1    99%   184
+---------------------------------------------------------
+TOTAL                          80      1    99%
+============================== 59 passed in 0.13s ==============================
 ```
 
-The accumulator starts at zero and increases whenever a valid household bill is calculated.
+| Metric | Value |
+|---|---:|
+| Test cases collected | 59 |
+| Passed | **59** |
+| Failed | 0 |
+| Statement coverage | 99 % (the one missed line is `main()` under `if __name__ == "__main__":`, exercised by the sample runs below) |
 
-### E. Continue Statement
+## 9. Sample runs
 
-The `continue` statement skips the remaining calculations for the current household when negative electricity units are entered.
+Both captures come from actually running the program with piped input (`docs/sample_run_*.txt`). Because the input is piped, the typed answers are not echoed on screen.
 
-```python
-if units < 0:
-    print("Invalid units! Please enter a non-negative value.")
-    continue
-```
+**Normal run** — inputs `3, 80, 150, 250`
 
-The loop then proceeds to the next household.
+![Normal run](assets/terminal_normal.png)
 
-## 4. Program Features
+**Invalid input run** — inputs `abc, 0, 4, 80, -5, xyz, 250`: the household count is re-requested twice, then two bad unit entries are skipped via `continue`.
 
-The program:
+![Invalid run](assets/terminal_invalid.png)
 
-1. Accepts the number of households.
-2. Processes each household using a `for` loop.
-3. Accepts electricity consumption in units.
-4. Rejects negative unit values.
-5. Calculates bills using conditional statements.
-6. Displays each household's electricity consumption and bill.
-7. Calculates the total revenue from valid bills.
-8. Displays a final monthly revenue report.
-
-## 5. How to Run the Program
-
-### Prerequisites
-
-- Python 3 installed on your computer.
-- A code editor such as Visual Studio Code or PyCharm.
-
-### Execution
-
-1. Save the program as `smart_electricity_bill.py`.
-2. Open a terminal in the folder containing the file.
-3. Run the following command:
+## 10. How to run
 
 ```bash
+# 1. clone and enter the project
+git clone https://github.com/<your-username>/python-loops-electricity-bill-calculator.git
+cd python-loops-electricity-bill-calculator
+
+# 2. (optional) virtual environment
+python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
+
+# 3. install test dependencies
+pip install pytest pytest-cov
+
+# 4. run the program
 python smart_electricity_bill.py
+
+# 5. run the tests
+pytest -v
 ```
 
-On some systems, you may need to use `python3` instead of `python`.
+### Push to GitHub
 
-## 6. Example Output
+Create an empty repository named `python-loops-electricity-bill-calculator` on github.com, then:
 
-For three households consuming 80, 150, and 250 units respectively, the program produces the following billing results:
-
-```text
-===== ELECTRICITY BILL SYSTEM =====
-Enter the number of households: 3
-
---- Household 1 ---
-Enter electricity units consumed: 80
-Units Consumed: 80
-Electricity Bill: Rs. 800
-
---- Household 2 ---
-Enter electricity units consumed: 150
-Units Consumed: 150
-Electricity Bill: Rs. 1750
-
---- Household 3 ---
-Enter electricity units consumed: 250
-Units Consumed: 250
-Electricity Bill: Rs. 3500
-
-===== MONTHLY REVENUE REPORT =====
-Households Processed: 3
-Total Revenue: Rs. 6050
+```bash
+git remote add origin https://github.com/<your-username>/python-loops-electricity-bill-calculator.git
+git branch -M main
+git push -u origin main
 ```
 
-## 7. Basic UI/UX Considerations
+Suggested commit message for a single-commit submission: `Refactor bill calculator into functions and add pytest suite`.
 
-Although this is a console-based application rather than a graphical interface, it incorporates basic usability principles:
+### Regenerate the visuals (optional)
 
-- **Clear headings:** Identify the electricity billing system and final report.
-- **Descriptive prompts:** Tell users what information they need to enter.
-- **Separate household sections:** Make individual calculations easier to follow.
-- **Readable results:** Display electricity consumption and bills separately.
-- **Error feedback:** Inform users when negative unit values are entered.
-- **Summary report:** Display the combined revenue after processing all households.
-
-## 8. Student Practice Challenges
-
-Extend the program by implementing the following features:
-
-1. Validate that the number of households is greater than zero.
-2. Handle non-numeric input using `try` and `except`.
-3. Count the number of households whose bills were successfully calculated.
-4. Display the highest individual electricity bill.
-5. Calculate the average bill for households with valid unit entries.
-6. Display the household number with the highest bill.
-7. Explain why `total_revenue` must be initialized before the loop.
-8. Explain the difference between `continue` and `break`.
-
-## 9. Learning Outcomes
-
-After completing this practical exercise, students should be able to:
-
-- Use `for` loops to automate repetitive tasks.
-- Apply `range()` to control loop iterations.
-- Implement decision-making with conditional statements.
-- Use accumulators to calculate running totals.
-- Apply `continue` to skip invalid entries.
-- Translate real-world billing rules into Python logic.
-- Generate a summary report from multiple calculations.
-
-## Suggested Git Commit
-
-```text
-Add electricity bill calculator using Python loops
+```bash
+pip install matplotlib
+python -m pytest -q --junitxml=docs/junit.xml
+python scripts/generate_assets.py
 ```
+
+## 11. Improvements over the original
+
+| Original behaviour | Now |
+|---|---|
+| Everything at module level; untestable | Logic in functions; interactive parts take injectable I/O |
+| `int(input())` crashed on text such as `abc` | `parse_units` rejects it; household is skipped and counted |
+| `Households Processed` counted skipped households too | Report shows *Households Visited*, *Valid Bills* and *Skipped* separately |
+| Household count of 0 or negative silently did nothing | Re-prompts until the count is ≥ 1 |
+| Magic numbers (100, 10, 15 …) repeated | Named constants for tier limits and rates |
+| No average or highest bill | `summarize()` provides average and highest bill (with household number) |
+
+## 12. Student practice challenges: answers
+
+1. **Validate households > 0** — `parse_household_count`, re-prompted in `main`.
+2. **Handle non-numeric input with `try`/`except`** — `parse_units` and `parse_household_count` catch `ValueError`.
+3. **Count successful bills** — `summarize(...)["count"]` → *Valid Bills*.
+4. **Highest bill** — `summarize(...)["highest"]`.
+5. **Average bill (valid entries only)** — `summarize(...)["average"]`.
+6. **Household with the highest bill** — `summarize(...)["highest_household"]` (first one in a tie).
+7. **Why initialise `total_revenue` before the loop?** If it were created inside the loop it would reset to 0 on every pass and only the last bill would survive; if it were never created, `total_revenue += bill` would raise `UnboundLocalError` / `NameError`.
+8. **`continue` vs `break`** — `continue` skips the rest of the *current* iteration and moves to the next household; `break` ends the *whole* loop, so remaining households would never be processed.
+
+## 13. Learning outcomes
+
+- Use `for` loops and `range()` to automate repetitive work.
+- Use `if/elif/else` to model tiered rules.
+- Keep a running total with an accumulator; skip bad entries with `continue`.
+- Refactor script code into small, single-purpose, reusable functions.
+- Write pytest tests with `parametrize`, `pytest.raises` and `pytest.approx`.
+- Design normal, boundary and invalid test cases and read a coverage report.
+
+
+---
+**Author:** Laiba Shehbaz
+**Assignment: Program 2 — Smart Electricity Bill Calculator (for loop, `range()`, accumulators, conditional statements).**

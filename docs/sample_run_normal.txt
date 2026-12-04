@@ -1,0 +1,20 @@
+===== ELECTRICITY BILL SYSTEM =====
+Enter the number of households: 
+--- Household 1 ---
+Enter electricity units consumed: Units Consumed: 80
+Electricity Bill: Rs. 800
+
+--- Household 2 ---
+Enter electricity units consumed: Units Consumed: 150
+Electricity Bill: Rs. 1750
+
+--- Household 3 ---
+Enter electricity units consumed: Units Consumed: 250
+Electricity Bill: Rs. 3500
+
+===== MONTHLY REVENUE REPORT =====
+Households Visited: 3
+Valid Bills: 3
+Total Revenue: Rs. 6050
+Average Bill: Rs. 2016.67
+Highest Bill: Rs. 3500 (Household 3)

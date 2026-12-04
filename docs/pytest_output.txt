@@ -1,0 +1,77 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+rootdir: /home/claude/proj
+configfile: pytest.ini
+testpaths: .
+plugins: platformdirs-4.13.0, cov-7.1.0
+collecting ... collected 59 items
+
+test_smart_electricity_bill.py::test_calculate_bill_normal[80-800] PASSED [  1%]
+test_smart_electricity_bill.py::test_calculate_bill_normal[150-1750] PASSED [  3%]
+test_smart_electricity_bill.py::test_calculate_bill_normal[250-3500] PASSED [  5%]
+test_smart_electricity_bill.py::test_calculate_bill_normal[50-500] PASSED [  6%]
+test_smart_electricity_bill.py::test_calculate_bill_normal[175-2125] PASSED [  8%]
+test_smart_electricity_bill.py::test_calculate_bill_normal[300-4500] PASSED [ 10%]
+test_smart_electricity_bill.py::test_calculate_bill_boundary[0-0] PASSED [ 11%]
+test_smart_electricity_bill.py::test_calculate_bill_boundary[1-10] PASSED [ 13%]
+test_smart_electricity_bill.py::test_calculate_bill_boundary[99-990] PASSED [ 15%]
+test_smart_electricity_bill.py::test_calculate_bill_boundary[100-1000] PASSED [ 16%]
+test_smart_electricity_bill.py::test_calculate_bill_boundary[101-1015] PASSED [ 18%]
+test_smart_electricity_bill.py::test_calculate_bill_boundary[199-2485] PASSED [ 20%]
+test_smart_electricity_bill.py::test_calculate_bill_boundary[200-2500] PASSED [ 22%]
+test_smart_electricity_bill.py::test_calculate_bill_boundary[201-2520] PASSED [ 23%]
+test_smart_electricity_bill.py::test_calculate_bill_boundary[10000-198500] PASSED [ 25%]
+test_smart_electricity_bill.py::test_bill_is_continuous_across_tier_edges PASSED [ 27%]
+test_smart_electricity_bill.py::test_bill_is_monotonic PASSED            [ 28%]
+test_smart_electricity_bill.py::test_calculate_bill_negative_raises_value_error[-1] PASSED [ 30%]
+test_smart_electricity_bill.py::test_calculate_bill_negative_raises_value_error[-100] PASSED [ 32%]
+test_smart_electricity_bill.py::test_calculate_bill_negative_raises_value_error[-10000] PASSED [ 33%]
+test_smart_electricity_bill.py::test_calculate_bill_wrong_type_raises_type_error[80] PASSED [ 35%]
+test_smart_electricity_bill.py::test_calculate_bill_wrong_type_raises_type_error[None] PASSED [ 37%]
+test_smart_electricity_bill.py::test_calculate_bill_wrong_type_raises_type_error[12.5] PASSED [ 38%]
+test_smart_electricity_bill.py::test_calculate_bill_wrong_type_raises_type_error[units3] PASSED [ 40%]
+test_smart_electricity_bill.py::test_calculate_bill_wrong_type_raises_type_error[True] PASSED [ 42%]
+test_smart_electricity_bill.py::test_calculate_bill_wrong_type_raises_type_error[False] PASSED [ 44%]
+test_smart_electricity_bill.py::test_parse_units_valid[80-80] PASSED     [ 45%]
+test_smart_electricity_bill.py::test_parse_units_valid[ 150 -150] PASSED [ 47%]
+test_smart_electricity_bill.py::test_parse_units_valid[0-0] PASSED       [ 49%]
+test_smart_electricity_bill.py::test_parse_units_valid[200-200] PASSED   [ 50%]
+test_smart_electricity_bill.py::test_parse_units_invalid[-5] PASSED      [ 52%]
+test_smart_electricity_bill.py::test_parse_units_invalid[abc] PASSED     [ 54%]
+test_smart_electricity_bill.py::test_parse_units_invalid[] PASSED        [ 55%]
+test_smart_electricity_bill.py::test_parse_units_invalid[   ] PASSED     [ 57%]
+test_smart_electricity_bill.py::test_parse_units_invalid[12.5] PASSED    [ 59%]
+test_smart_electricity_bill.py::test_parse_units_invalid[1e3] PASSED     [ 61%]
+test_smart_electricity_bill.py::test_parse_units_invalid[10 20] PASSED   [ 62%]
+test_smart_electricity_bill.py::test_parse_household_count_valid[1-1] PASSED [ 64%]
+test_smart_electricity_bill.py::test_parse_household_count_valid[3-3] PASSED [ 66%]
+test_smart_electricity_bill.py::test_parse_household_count_valid[ 10 -10] PASSED [ 67%]
+test_smart_electricity_bill.py::test_parse_household_count_invalid[0] PASSED [ 69%]
+test_smart_electricity_bill.py::test_parse_household_count_invalid[-2] PASSED [ 71%]
+test_smart_electricity_bill.py::test_parse_household_count_invalid[two] PASSED [ 72%]
+test_smart_electricity_bill.py::test_parse_household_count_invalid[] PASSED [ 74%]
+test_smart_electricity_bill.py::test_parse_household_count_invalid[1.5] PASSED [ 76%]
+test_smart_electricity_bill.py::test_summarize_normal PASSED             [ 77%]
+test_smart_electricity_bill.py::test_summarize_single_bill_boundary PASSED [ 79%]
+test_smart_electricity_bill.py::test_summarize_empty_list_is_safe PASSED [ 81%]
+test_smart_electricity_bill.py::test_summarize_tie_reports_first_household PASSED [ 83%]
+test_smart_electricity_bill.py::test_process_households_normal_matches_readme_example PASSED [ 84%]
+test_smart_electricity_bill.py::test_process_households_single_household_boundary PASSED [ 86%]
+test_smart_electricity_bill.py::test_process_households_skips_negative_and_continues PASSED [ 88%]
+test_smart_electricity_bill.py::test_process_households_skips_non_numeric PASSED [ 89%]
+test_smart_electricity_bill.py::test_process_households_all_invalid_gives_zero_revenue PASSED [ 91%]
+test_smart_electricity_bill.py::test_process_households_zero_households_does_nothing PASSED [ 93%]
+test_smart_electricity_bill.py::test_print_report_contents PASSED        [ 94%]
+test_smart_electricity_bill.py::test_print_report_with_no_valid_bills_omits_average PASSED [ 96%]
+test_smart_electricity_bill.py::test_main_end_to_end PASSED              [ 98%]
+test_smart_electricity_bill.py::test_main_reprompts_on_invalid_household_count PASSED [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.3-final-0 ________________
+
+Name                        Stmts   Miss  Cover   Missing
+---------------------------------------------------------
+smart_electricity_bill.py      80      1    99%   184
+---------------------------------------------------------
+TOTAL                          80      1    99%
+============================== 59 passed in 0.13s ==============================
